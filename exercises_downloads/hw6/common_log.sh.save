@@ -1,0 +1,19 @@
+#!/bin/bash
+
+totalLogs=$(grep -c "" ./common_log)
+suxxLogs=$(grep -c " 200 " ./common_log)
+suxxLogsPerCem=$(($suxxLogs * 100 / $totalLogs ))
+crawlerLogs=$(grep -i -c "" ./common_log)
+crawlerLogsPerCem=$(($crawlerLogs * 100 / $totalLogs ))
+
+echo "$suxxLogs/$totalLogs ($suxxLogsPerCem%) requests succeeded (200 OKs)"
+
+echo "$crawlerLogs/$totalLogs ($crawlerLogsPerCem%) requests were made by crawlers"
+echo "$suxxLogsPerCem"
+
+sleep 1
+echo "$(grep -c "" ./common_log)"
+
+echo "$(grep -c " 200 " ./common_log)"
+
+echo -e "Crawler logs: $crawlerLogs \nPercentage: $crawlerLogsPerCem"

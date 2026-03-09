@@ -1,0 +1,3 @@
+NORMAL: This is a regular message
+NORMAL: Processing item 123
+NORMAL: Operation completed
